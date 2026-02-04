@@ -104,21 +104,26 @@ document.addEventListener('DOMContentLoaded', async () => {
         id: 'particles-cloud-2',
         options: fairyParticleOptions({
             particles: {
-                // Dense field of tiny stars
-                number: { value: 2000, density: { enable: true, valueArea: 50 } },
-                size: { value: { min: 0.2, max: 1.0 }, random: true },
-                // No movement, just twinkling
+                // Dense field of tiny, slowly drifting stars
+                number: { value: 800, density: { enable: true, valueArea: 80 } },
+                size: { value: { min: 1.5, max: 2.5 }, random: true },
+                // Very slow, random motion
                 move: {
-                    enable: false,
-                    speed: 0
+                    enable: true,
+                    speed: 1.2,
+                    direction: 'none',
+                    random: true,
+                    straight: false,
+                    // Keep particles inside this container, bouncing at edges
+                    outModes: { default: 'bounce' }
                 },
                 opacity: {
-                    value: 1,
+                    value: 0.5,
                     random: true,
                     animation: {
                         enable: true,
-                        speed: 1.2,
-                        minimumValue: 0.5,
+                        speed: 2,
+                        minimumValue: 0.15,
                         sync: false
                     }
                 }
@@ -144,7 +149,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 life: {
                     duration: {
                         // Keep particles alive longer for a denser fairy trail
-                        value: { min: 8, max: 12 }
+                        value: { min: 8, max: 10 }
                     },
                     // Allow multiple life cycles before final destroy
                     count: 4
@@ -170,9 +175,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Emit from top-center of this container
                 position: { x: 50, y: 0 },
                 rate: {
-                    // Continuous flow (small amount, frequent)
-                    quantity: 20,
-                    delay: 0.05
+                    quantity: 10,
+                    delay: 0.06
                 },
                 // keep emitting forever
                 life: { count: 0 },
@@ -191,7 +195,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         id: 'particles-rainbow',
         options: fairyParticleOptions({
             particles: {
-                number: { value: 5000, density: { enable: true, valueArea: 200 } },
+                number: { value: 1800, density: { enable: true, valueArea: 250 } },
                 move: {
                     enable: true,
                     speed: 2.5,
@@ -221,9 +225,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Destroy particles after some time (prevents endless accumulation / lag)
                 life: {
                     duration: {
-                        value: { min: 6, max: 10 }
+                        value: { min: 5, max: 8 }  // 6–10 → 5–8
                     },
-                    count: 5
+                    count: 3                     // 5 → 3
                 },
                 links: { enable: false },
                 collisions: { enable: false },
@@ -246,9 +250,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Emit from top-center of this container
                 position: { x: 70, y: 0 },
                 rate: {
-                    // Continuous flow (more particles, still frequent)
-                    quantity: 14,
-                    delay: 0.04
+                    quantity: 8,
+                    delay: 0.06
                 },
                 // keep emitting forever
                 life: { count: 0 },
@@ -268,7 +271,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         options: fairyParticleOptions({
             particles: {
                 // Dense field of tiny stars
-                number: { value: 2000, density: { enable: true, valueArea: 50 } },
+                number: { value: 700, density: { enable: true, valueArea: 80 } },
                 size: { value: { min: 0.3, max: 1.4 }, random: true },
                 // No movement, just twinkling
                 move: {
@@ -276,12 +279,108 @@ document.addEventListener('DOMContentLoaded', async () => {
                     speed: 0
                 },
                 opacity: {
-                    value: 1,
+                    value: 0.7,
                     random: true,
                     animation: {
                         enable: true,
-                        speed: 1.2,
-                        minimumValue: 0.2,
+                        speed: 1.0,     // 1.2 → 1.0
+                        minimumValue: 0,
+                        sync: false
+                    }
+                }
+            }
+        })
+    });
+
+    /* Angels Flight */
+    await tsParticles.load({
+        id: 'particles-angels-flight',
+        options: {
+            particles: {
+                // STRICTLY no base particles - only emitter creates them
+                number: {
+                    value: 0,
+                    density: { enable: false }
+                },
+                size: { value: { min: 1.5, max: 2.5 }, random: true },
+                color: { value: ['#ffffff'] },
+                // Move from right to left
+                move: {
+                    enable: true,
+                    speed: 3,
+                    direction: 'left',
+                    random: true,
+                    straight: false,
+                    outModes: { default: 'destroy' },
+                    angle: {
+                        offset: 0,
+                        value: 110
+                    },
+                },
+                opacity: {
+                    value: 0.5,
+                    random: true,
+                    animation: {
+                        enable: true,
+                        speed: 1,
+                        minimumValue: 0.15,
+                        sync: false
+                    }
+                },
+                // Destroy particles after they leave or age
+                life: {
+                    duration: {
+                        value: { min: 3, max: 6 }
+                    },
+                    count: 1
+                }
+            },
+            emitters: [
+                {
+                    // Emit from right side (since particles move left)
+                    position: { x: 85, y: 85 },
+                    rate: {
+                        quantity: 3,
+                        delay: 0.08
+                    },
+                    // Keep emitting forever
+                    life: { count: 0 },
+                    size: { width: 0, height: 0 }
+                }
+            ],
+            interactivity: {
+                detectsOn: 'canvas',
+                events: { onHover: { enable: false }, onClick: { enable: false } }
+            },
+            detectRetina: true
+        }
+    });
+
+    await tsParticles.load({
+        id: 'particles-angels-flight-2',
+        options: fairyParticleOptions({
+            particles: {
+                // Dense field of tiny, slowly drifting stars
+                number: { value: 800, density: { enable: true, valueArea: 80 } },
+                size: { value: { min: 1.5, max: 2.5 }, random: true },
+                color: { value: ['#ffffff', '#e8e0d5', '#d4c4b0', '#f5f0e8', '#ffd700', '#ffe066', '#ffecb3'] },
+                // Very slow, random motion
+                move: {
+                    enable: true,
+                    speed: 1.2,
+                    direction: 'none',
+                    random: true,
+                    straight: false,
+                    // Keep particles inside this container, bouncing at edges
+                    outModes: { default: 'bounce' }
+                },
+                opacity: {
+                    value: 0.5,
+                    random: true,
+                    animation: {
+                        enable: true,
+                        speed: 2,
+                        minimumValue: 0.15,
                         sync: false
                     }
                 }
